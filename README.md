@@ -1,6 +1,13 @@
 # Squarobot
 
-ROS2-based autonomous robot system integrating SLAM and Navigation2 for mapping, localization, and path planning in Gazebo with RViz2 visualization.
+# Squarobot: ROS2 Autonomous Navigation System
+
+![ROS2 Humble](https://img.shields.io/badge/ROS2-Humble-blue)
+![ROS2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-purple)
+![Simulator](https://img.shields.io/badge/Simulator-Gazebo-orange)
+![SLAM](https://img.shields.io/badge/SLAM-Toolbox-green)
+![Nav2](https://img.shields.io/badge/Nav2-Navigation2-red)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
@@ -25,11 +32,12 @@ Simulation is performed in Gazebo and visualization is done using RViz2.
 - RViz2
 
 ---
+
 ## Repository Structure
 
 The project follows a modular ROS2 workspace design.
 
-```plaintext
+
 squarobot/
 ├── squarobot_gazebo/        # Gazebo simulation worlds and launch files
 ├── squarobot_urdf/          # Robot description (URDF/Xacro, meshes)
@@ -40,6 +48,8 @@ squarobot/
 
 
 -----
+
+
 ## System Architecture
 
 The system follows a modular ROS2 architecture where components communicate via topics.
