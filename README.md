@@ -108,7 +108,17 @@ Open multiple terminals and run the following commands step by step.
 
 ---
 
-### 1. Launch Robot in Gazebo and RViz2
+### 1. Launch Robot Model in RViz2
+
+```bash
+ros2 launch squarobot_urdf squaro.launch.py
+```
+
+Loads the robot model and visualizes sensor data in RViz2.
+
+---
+
+### 2. Launch Robot in Gazebo and RViz2
 
 ```bash
 ros2 launch samplebot_description samplebot.launch.py use_sim_time:=True
@@ -117,17 +127,18 @@ ros2 launch samplebot_description samplebot.launch.py use_sim_time:=True
 
 ---
 
-### 2. Start SLAM (Mapping)
+### 3. Start SLAM (Mapping)
 
 ```bash
 ros2 launch bot_slam online_async_launch.py
 ```
+<img src="Screenshot from 2026-04-25 22-17-42.png" width="100%">
 
 This starts SLAM Toolbox and generates a real-time map using LiDAR and odometry.
 
 ---
 
-### 3. Manual Teleoperation
+### 4. Manual Teleoperation
 
 ```bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
@@ -137,7 +148,7 @@ Use keyboard keys to move the robot and explore the environment.
 
 ---
 
-### 4. Save the Map
+### 5. Save the Map
 
 ```bash
 ros2 run nav2_map_server map_saver_cli -f map
@@ -158,11 +169,14 @@ Press Ctrl + C
 
 ---
 
-### 5. Start Localization
+### 6. Start Localization
 
 ```bash
 ros2 launch bot_nav localization_launch.py map:=/absolute/path/to/map.yaml use_sim_time:=True
 ```
+
+<img src="Screenshot from 2026-04-25 22-18-18.png" width="100%">
+
 
 This loads the saved map and starts AMCL localization.
 
@@ -170,11 +184,13 @@ Use "2D Pose Estimate" in RViz2 to set the robot's initial position.
 
 ---
 
-### 6. Start Navigation
+### 7. Start Navigation
 
 ```bash
 ros2 launch bot_nav navigation_launch.py
 ```
+<img src="Screenshot from 2026-04-25 22-22-21.png" width="100%">
+
 
 Use "2D Nav Goal" in RViz2 to send a goal.  
 The robot will automatically plan and navigate to the target.
@@ -203,15 +219,6 @@ Initializes motor control and publishes odometry data to `/odom`.
 
 ---
 
-### Launch Robot Model in RViz2
-
-```bash
-ros2 launch squarobot_urdf squaro.launch.py
-```
-
-Loads the robot model and visualizes sensor data in RViz2.
-
----
 
 ## Applications
 
