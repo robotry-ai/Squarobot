@@ -113,6 +113,8 @@ Open multiple terminals and run the following commands step by step.
 ```bash
 ros2 launch samplebot_description samplebot.launch.py use_sim_time:=True
 ```
+<img src="images/slam.png" width="100%">
+
 ---
 
 ### 2. Start SLAM (Mapping)
