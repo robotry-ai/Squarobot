@@ -27,75 +27,77 @@ Simulation is performed in Gazebo and visualization is done using RViz2.
 ---
 ## Repository Structure
 
-The project follows a modular ROS2 workspace design, separating simulation, perception, navigation, and hardware interfaces into dedicated packages.
+The project follows a modular ROS2 workspace design.
 
+```plaintext
 squarobot/
-├── squarobot_gazebo/          # Gazebo simulation worlds and launch files
-├── squarobot_urdf/            # Robot description (URDF/Xacro, meshes)
-├── squarobot_lidar/           # LiDAR integration and sensor launch files
-├── squarobot_slam/            # SLAM Toolbox configuration and mapping
-├── squarobot_nav/             # Navigation2 configuration and launch files
-├── ydlidar_ros2_driver/       # YDLiDAR ROS2 driver package
+├── squarobot_gazebo/        # Gazebo simulation worlds and launch files
+├── squarobot_urdf/          # Robot description (URDF/Xacro, meshes)
+├── squarobot_lidar/         # LiDAR integration and sensor launch files
+├── squarobot_slam/          # SLAM Toolbox configuration and mapping
+├── squarobot_nav/           # Navigation2 configuration and launch files
+├── ydlidar_ros2_driver/     # YDLiDAR ROS2 driver
 
+
+-----
 ## System Architecture
 
-The system is designed using a modular ROS2 architecture where each component communicates through topics and services.
+The system follows a modular ROS2 architecture where components communicate via topics.
 
-                   +----------------------+
-                   |      Gazebo          |
-                   |  (Simulation World)  |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |   Robot Model        |
-                   |   (URDF / Xacro)     |
-                   +----------+-----------+
-                              |
-          +-------------------+-------------------+
-          |                                       |
-          v                                       v
-+----------------------+              +----------------------+
-|      LiDAR Sensor    |              |     Odometry         |
-|   (/scan topic)      |              |     (/odom topic)    |
-+----------+-----------+              +----------+-----------+
-           |                                       |
-           +-------------------+-------------------+
-                               |
-                               v
-                   +----------------------+
-                   |    SLAM Toolbox      |
-                   |  (Mapping + TF)      |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |     Map Server       |
-                   |   (map.yaml / pgm)   |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |    Localization      |
-                   |       (AMCL)         |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |    Navigation2       |
-                   |  (Path Planning)     |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |   Velocity Commands  |
-                   |      (/cmd_vel)      |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |    Robot Motion      |
-                   +----------------------+
+          +----------------------+
+          |      Gazebo          |
+          |  (Simulation World)  |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |   Robot Model        |
+          |   (URDF / Xacro)     |
+          +----------+-----------+
+                     |
+     +---------------+---------------+
+     |                               |
+     v                               v
++------------+               +-------------+
+|   LiDAR    |               |  Odometry   |
+|  (/scan)   |               |  (/odom)    |
++------+-----+               +------+------+
+       |                            |
+       +------------+---------------+
+                    |
+                    v
+          +----------------------+
+          |   SLAM Toolbox       |
+          |   (Mapping + TF)     |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |     Map Server       |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |   Localization       |
+          |       (AMCL)         |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |    Navigation2       |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |   Velocity Commands  |
+          |     (/cmd_vel)       |
+          +----------+-----------+
+                     |
+                     v
+          +----------------------+
+          |    Robot Motion      |
+          +----------------------+
+
 ## How to Run
 
 Open multiple terminals and run the following commands step by step.
