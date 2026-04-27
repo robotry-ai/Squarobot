@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner1.png" width="100%">
+  <img src=""100%">
 </p>
 
 # Squarobot
