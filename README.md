@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner1.png" width="100%">
+</p>
+
 # Squarobot
 
 # Squarobot: ROS2 Autonomous Navigation System
