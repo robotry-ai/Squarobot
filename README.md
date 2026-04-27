@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=""100%">
+  <img src="WhatsApp Image 2026-04-27 at 5.55.15 PM.jpeg" width="100%">
 </p>
 
 # Squarobot
