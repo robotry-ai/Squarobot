@@ -40,20 +40,6 @@ Simulation is performed in Gazebo and visualization is done using RViz2.
 
 ---
 
-## System Requirements
-
-Before running this project, ensure the following software and environment are properly installed:
-
-### Software
-
-- Ubuntu 22.04 (recommended)
-- ROS2 (Humble / Jazzy)
-- Gazebo Simulator
-- SLAM Toolbox
-- Navigation2 (Nav2)
-- RViz2
-- Teleop Twist Keyboard
-
 ### ROS2 Packages Installation
 
 ```bash
@@ -63,33 +49,7 @@ sudo apt install ros-humble-nav2-bringup
 sudo apt install ros-humble-slam-toolbox
 sudo apt install ros-humble-teleop-twist-keyboard
 ```
-
-### Workspace Requirements
-
-- ROS2 workspace created using `colcon`
-- All project packages placed inside the `src/` directory
-
-Project packages:
-
-- squarobot_gazebo
-- squarobot_urdf
-- squarobot_lidar
-- squarobot_slam
-- squarobot_nav
-- ydlidar_ros2_driver
-
-### Build Instructions
-
-```bash
-colcon build
-source install/setup.bash
-```
-
-### Notes
-
-- Ensure ROS2 environment is sourced before running any commands  
-- Use separate terminals for SLAM, navigation, and teleoperation  
-- Verify all dependencies are installed to avoid runtime errors  
+  
 ## Repository Structure
 
 The project follows a modular ROS2 workspace design.
@@ -235,16 +195,6 @@ This project demonstrates core concepts and technologies used in real-world robo
 - Robotics research and academic experimentation  
 
 ---
-
-## Project Demonstration
-
-This repository includes a simulation-based demonstration of:
-
-- Real-time environment mapping using SLAM  
-- Robot localization using AMCL  
-- Autonomous navigation using Navigation2  
-
-You can record and attach a demo video showing the complete workflow, including mapping and goal-based navigation in RViz2 and Gazebo.
 
 ---
 
