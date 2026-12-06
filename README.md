@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ROS_2-Humble-22314E?logo=ros" alt="ROS 2 Humble"/>
-  <img src="https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu 22.04"/>
-  <img src="https://img.shields.io/badge/Gazebo-Classic_11-orange" alt="Gazebo Classic"/>
+  <img src="https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros" alt="ROS 2 Jazzy"/>
+  <img src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu 24.04"/>
+  <img src="https://img.shields.io/badge/Gazebo-Harmonic-orange" alt="Gazebo Harmonic"/>
   <img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="Apache 2.0"/>
 </p>
 
@@ -32,8 +32,8 @@
 
 | Branch | ROS 2 | Ubuntu | Simulator | Notes |
 |---|---|---|---|---|
-| **`humble`** (this one) | Humble | 22.04 | Gazebo Classic 11 | Recommended for the robot |
-| `jazzy` | Jazzy | 24.04 | Gazebo Harmonic | New Gazebo |
+| `humble` | Humble | 22.04 | Gazebo Classic 11 | Recommended for the robot |
+| **`jazzy`** (this one) | Jazzy | 24.04 | Gazebo Harmonic | New Gazebo |
 | `gesture` | Humble | 22.04 | Gazebo Classic 11 | Adds hand-gesture control with a webcam |
 
 Clone the branch that matches your ROS 2 version with `-b <branch>`.
@@ -54,14 +54,14 @@ Clone the branch that matches your ROS 2 version with `-b <branch>`.
 
 ## 1. Install
 
-You need Ubuntu 22.04 with [ROS 2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html) (Desktop).
+You need Ubuntu 24.04 with [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) (Desktop).
 
 ```bash
 sudo apt update
 sudo apt install -y python3-colcon-common-extensions python3-rosdep python3-vcstool git
 
 mkdir -p ~/squarobot_ws/src && cd ~/squarobot_ws/src
-git clone -b humble https://github.com/robotry-ai/Squarobot.git squarobot
+git clone -b jazzy https://github.com/robotry-ai/Squarobot.git squarobot
 
 cd ~/squarobot_ws
 sudo rosdep init 2>/dev/null; rosdep update
@@ -237,7 +237,7 @@ odom ─► base_link ─┬─► left_wheel_link
 `squarobot_gazebo/scripts/generate_worlds.py` creates each world **and** its matching map from one list of walls. Add your own layout there and run:
 
 ```bash
-python3 squarobot_gazebo/scripts/generate_worlds.py --format classic
+python3 squarobot_gazebo/scripts/generate_worlds.py --format harmonic
 ```
 
 ---
@@ -246,8 +246,9 @@ python3 squarobot_gazebo/scripts/generate_worlds.py --format classic
 
 | Problem | Fix |
 |---|---|
-| Gazebo hangs on first start | It is downloading models. Wait, or check your internet connection. |
-| `Address already in use` from Gazebo | An old Gazebo is still running: `pkill -9 gzserver; pkill -9 gzclient` |
+| Gazebo window is black or very slow | Run headless with `gui:=false` and watch in RViz2, or check your graphics driver. |
+| Old Gazebo still running | `pkill -9 -f "gz sim"` |
+| No `/scan` in a VM | The LiDAR uses the GPU. Enable 3D acceleration in the VM settings. |
 | Robot not shown in RViz2 | Set Fixed Frame to `map` (navigation) or `odom` (teleop). |
 | Navigation does nothing | Set the start pose with **2D Pose Estimate**, or use `set_initial_pose:=true` in simulation. |
 | Laptop cannot see robot topics | Same Wi-Fi, same `ROS_DOMAIN_ID`, and check `ros2 topic list` on both. |

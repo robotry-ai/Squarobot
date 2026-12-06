@@ -4,4 +4,4 @@ repositories:
   ydlidar_ros2_driver:
     type: git
     url: https://github.com/YDLIDAR/ydlidar_ros2_driver.git
-    version: humble
+    version: master

@@ -2,15 +2,15 @@ name: Build and test
 
 on:
   push:
-    branches: [humble]
+    branches: [jazzy]
   pull_request:
-    branches: [humble]
+    branches: [jazzy]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
-    container: ros:humble-ros-base
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
     defaults:
       run:
         shell: bash
@@ -22,13 +22,13 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
-          rosdep update --rosdistro humble
-          rosdep install --from-paths src --ignore-src -y --rosdistro humble
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src -y --rosdistro jazzy
           apt-get install -y liburdfdom-tools
 
       - name: Build
         run: |
-          source /opt/ros/humble/setup.bash
+          source /opt/ros/jazzy/setup.bash
           colcon build --event-handlers console_direct+
 
       - name: Check the URDF

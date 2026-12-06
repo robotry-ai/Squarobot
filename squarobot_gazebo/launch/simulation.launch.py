@@ -1,6 +1,6 @@
 # Copyright 2026 Robotry
 # SPDX-License-Identifier: Apache-2.0
-"""Start Gazebo Classic with Squarobot in a world.
+"""Start Gazebo Harmonic with Squarobot in a world.
 
     ros2 launch squarobot_gazebo simulation.launch.py
     ros2 launch squarobot_gazebo simulation.launch.py world:=large_room
@@ -9,7 +9,7 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -17,10 +17,9 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    gazebo_ros = FindPackageShare('gazebo_ros')
-    world_file = PathJoinSubstitution([
-        FindPackageShare('squarobot_gazebo'), 'worlds',
-        [LaunchConfiguration('world'), '.world']])
+    pkg = FindPackageShare('squarobot_gazebo')
+    world_file = PathJoinSubstitution([pkg, 'worlds', [LaunchConfiguration('world'), '.sdf']])
+    gz_sim = PathJoinSubstitution([FindPackageShare('ros_gz_sim'), 'launch', 'gz_sim.launch.py'])
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -31,15 +30,17 @@ def generate_launch_description():
         DeclareLaunchArgument('y', default_value='0.0', description='Spawn y (m)'),
         DeclareLaunchArgument('yaw', default_value='0.0', description='Spawn heading (rad)'),
 
+        # -r: start running. -s: server only (no window).
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                PathJoinSubstitution([gazebo_ros, 'launch', 'gzserver.launch.py'])),
-            launch_arguments={'world': world_file, 'verbose': 'false'}.items()),
-
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                PathJoinSubstitution([gazebo_ros, 'launch', 'gzclient.launch.py'])),
+            PythonLaunchDescriptionSource(gz_sim),
+            launch_arguments={'gz_args': ['-r -v 2 ', world_file],
+                              'on_exit_shutdown': 'true'}.items(),
             condition=IfCondition(LaunchConfiguration('gui'))),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(gz_sim),
+            launch_arguments={'gz_args': ['-r -s -v 2 ', world_file],
+                              'on_exit_shutdown': 'true'}.items(),
+            condition=UnlessCondition(LaunchConfiguration('gui'))),
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution([
@@ -47,16 +48,26 @@ def generate_launch_description():
             launch_arguments={'use_sim_time': 'true'}.items()),
 
         Node(
-            package='gazebo_ros',
-            executable='spawn_entity.py',
+            package='ros_gz_sim',
+            executable='create',
             arguments=[
-                '-entity', 'squarobot',
+                '-name', 'squarobot',
                 '-topic', 'robot_description',
                 '-x', LaunchConfiguration('x'),
                 '-y', LaunchConfiguration('y'),
                 '-z', '0.01',
                 '-Y', LaunchConfiguration('yaw'),
             ],
+            output='screen',
+        ),
+
+        Node(
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            parameters=[{
+                'config_file': PathJoinSubstitution([pkg, 'config', 'gz_bridge.yaml']),
+                'use_sim_time': True,
+            }],
             output='screen',
         ),
     ])

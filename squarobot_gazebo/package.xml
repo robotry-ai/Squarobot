@@ -3,7 +3,7 @@
 <package format="3">
   <name>squarobot_gazebo</name>
   <version>1.0.0</version>
-  <description>Gazebo Classic simulation of Squarobot: worlds and launch files.</description>
+  <description>Gazebo Harmonic simulation of Squarobot: worlds and launch files.</description>
   <maintainer email="team@robotry.in">Robotry</maintainer>
   <license>Apache-2.0</license>
   <url type="website">https://robotry.in</url>
@@ -11,8 +11,8 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <exec_depend>gazebo_ros</exec_depend>
-  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>squarobot_description</exec_depend>
