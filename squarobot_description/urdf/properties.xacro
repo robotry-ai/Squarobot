@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+  Squarobot physical properties.
+  All values are in SI units (metres, kilograms, radians).
+  Geometry is measured from the CAD meshes in ../meshes. Masses and inertias
+  come from the CAD export. If you weigh your robot, update the masses here
+  and everything else (simulation, odometry, Nav2 footprint) stays consistent.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="PI" value="3.141592653589793"/>
+
+  <!--
+    base_link sits on the ground, midway between the drive wheels: the point the
+    robot turns about (ROS REP 105, and what wheel odometry reports).
+    Positions below marked "CAD" are in the CAD frame (centre of the chassis);
+    cad_to_base_x shifts them into base_link.
+  -->
+  <xacro:property name="cad_to_base_x" value="0.055"/>
+
+  <!-- Body: 15 cm square chassis. -->
+  <xacro:property name="body_size_x" value="0.150"/>
+  <xacro:property name="body_size_y" value="0.150"/>
+  <xacro:property name="body_size_z" value="0.168"/>
+  <xacro:property name="body_bottom_z" value="0.025"/>
+  <xacro:property name="body_mass" value="3.41"/>
+
+  <!-- Drive wheels (differential drive, mounted behind the centre). -->
+  <xacro:property name="wheel_radius" value="0.035"/>
+  <xacro:property name="wheel_width" value="0.050"/>
+  <xacro:property name="wheel_separation" value="0.1838"/>
+  <xacro:property name="wheel_x" value="-0.055"/>  <!-- CAD -->
+  <xacro:property name="wheel_mass" value="0.77"/>
+
+  <!-- Front ball caster. -->
+  <xacro:property name="caster_radius" value="0.0125"/>
+  <xacro:property name="caster_x" value="0.0625"/>  <!-- CAD -->
+  <xacro:property name="caster_mass" value="0.10"/>
+
+  <!-- YDLiDAR X2 on the top plate. laser_frame is the centre of the sensor. -->
+  <xacro:property name="lidar_x" value="-0.0059"/>  <!-- CAD -->
+  <xacro:property name="lidar_z" value="0.2018"/>
+  <xacro:property name="lidar_mass" value="0.17"/>
+  <xacro:property name="lidar_min_range" value="0.12"/>
+  <xacro:property name="lidar_max_range" value="8.0"/>
+  <xacro:property name="lidar_rate" value="7"/>
+  <xacro:property name="lidar_samples" value="360"/>
+
+  <!-- Drive limits, used by the simulated drive. Keep in sync with Nav2. -->
+  <xacro:property name="max_wheel_torque" value="2.0"/>
+  <xacro:property name="max_wheel_acceleration" value="2.0"/>
+
+  <material name="squarobot_body"><color rgba="0.76 0.69 0.57 1.0"/></material>
+  <material name="squarobot_wheel"><color rgba="0.05 0.05 0.05 1.0"/></material>
+  <material name="squarobot_caster"><color rgba="0.55 0.55 0.58 1.0"/></material>
+  <material name="squarobot_lidar"><color rgba="0.20 0.22 0.60 1.0"/></material>
+
+</robot>

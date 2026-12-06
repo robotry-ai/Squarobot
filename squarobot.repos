@@ -1,0 +1,7 @@
+# Source dependencies for the real robot. Laptops that only run simulation do not need these.
+#   cd ~/squarobot_ws/src && vcs import < squarobot/squarobot.repos
+repositories:
+  ydlidar_ros2_driver:
+    type: git
+    url: https://github.com/YDLIDAR/ydlidar_ros2_driver.git
+    version: humble

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>squarobot</name>
+  <version>1.0.0</version>
+  <description>Metapackage: installs every Squarobot package.</description>
+  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <license>Apache-2.0</license>
+  <url type="website">https://robotry.in</url>
+  <url type="repository">https://github.com/robotry-ai/Squarobot</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>squarobot_bringup</exec_depend>
+  <exec_depend>squarobot_description</exec_depend>
+  <exec_depend>squarobot_examples</exec_depend>
+  <exec_depend>squarobot_gazebo</exec_depend>
+  <exec_depend>squarobot_navigation</exec_depend>
+  <exec_depend>squarobot_slam</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

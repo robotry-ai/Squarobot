@@ -1,0 +1,52 @@
+name: Build and test
+
+on:
+  push:
+    branches: [humble]
+  pull_request:
+    branches: [humble]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/squarobot
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro humble
+          rosdep install --from-paths src --ignore-src -y --rosdistro humble
+          apt-get install -y liburdfdom-tools
+
+      - name: Build
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --event-handlers console_direct+
+
+      - name: Check the URDF
+        run: |
+          source install/setup.bash
+          xacro src/squarobot/squarobot_description/urdf/squarobot.urdf.xacro > /tmp/squarobot.urdf
+          check_urdf /tmp/squarobot.urdf
+
+      - name: Check every launch file loads
+        run: |
+          source install/setup.bash
+          for f in $(find install -path '*/share/squarobot*/launch/*.launch.py'); do
+            echo "== $f"
+            ros2 launch --print-description "$f" > /dev/null
+          done
+
+      - name: Lint and test
+        run: |
+          source install/setup.bash
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>squarobot_bringup</name>
+  <version>1.0.0</version>
+  <description>Launch files to start the real Squarobot (URDF, LiDAR, base driver) and RViz2.</description>
+  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <license>Apache-2.0</license>
+  <url type="website">https://robotry.in</url>
+  <url type="repository">https://github.com/robotry-ai/Squarobot</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>squarobot_description</exec_depend>
+  <!--
+    Needed on the robot only, and not available from apt, so not listed as a dependency:
+      * ydlidar_ros2_driver: build from source (squarobot.repos, needs YDLidar-SDK)
+      * squarobot_hardware:  motor/odometry driver, pre-installed by Robotry
+    This keeps rosdep working on laptops that only run simulation.
+  -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

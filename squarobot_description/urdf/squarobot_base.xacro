@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<!--
+  Squarobot links and joints.
+
+  Frame tree:
+    base_link (on the ground, centre of the wheel axle)
+    ├── left_wheel_link   (continuous, joint: left_wheel_joint)
+    ├── right_wheel_link  (continuous, joint: right_wheel_joint)
+    ├── caster_link       (fixed)
+    └── laser_frame       (fixed, YDLiDAR X2)
+
+  The meshes are exported in CAD coordinates (centre of the chassis), so each
+  visual is offset by minus its CAD position. Collisions use simple shapes, which are
+  faster and more stable in simulation than meshes.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="mesh_dir" value="file://$(find squarobot_description)/meshes"/>
+  <xacro:property name="mesh_scale" value="0.001 0.001 0.001"/>
+  <xacro:property name="wheel_y" value="${wheel_separation / 2.0}"/>
+
+  <!-- ===================== Body ===================== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="${cad_to_base_x} 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link.stl" scale="${mesh_scale}"/></geometry>
+      <material name="squarobot_body"/>
+    </visual>
+    <collision>
+      <origin xyz="${cad_to_base_x} 0 ${body_bottom_z + body_size_z / 2.0}" rpy="0 0 0"/>
+      <geometry><box size="${body_size_x} ${body_size_y} ${body_size_z}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="${cad_to_base_x + 0.0004} 0 0.1110" rpy="0 0 0"/>
+      <mass value="${body_mass}"/>
+      <inertia ixx="0.013426" ixy="0" ixz="0.00012" iyy="0.01385" iyz="0" izz="0.012658"/>
+    </inertial>
+  </link>
+
+  <!-- ===================== Wheels ===================== -->
+  <xacro:macro name="drive_wheel" params="side y_sign">
+    <link name="${side}_wheel_link">
+      <visual>
+        <origin xyz="${-wheel_x} ${-y_sign * wheel_y} ${-wheel_radius}" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_dir}/${side}_wheel_1.stl" scale="${mesh_scale}"/></geometry>
+        <material name="squarobot_wheel"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${PI / 2.0} 0 0"/>
+        <!-- Narrow contact strip in the tyre centre: a full-width cylinder
+             touches the ground at both edges and scrubs when turning. -->
+        <geometry><cylinder radius="${wheel_radius}" length="0.01"/></geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+                 ixy="0" ixz="0"
+                 iyy="${wheel_mass * wheel_radius * wheel_radius / 2.0}"
+                 iyz="0"
+                 izz="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel_link"/>
+      <origin xyz="${wheel_x + cad_to_base_x} ${y_sign * wheel_y} ${wheel_radius}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:drive_wheel side="left" y_sign="1"/>
+  <xacro:drive_wheel side="right" y_sign="-1"/>
+
+  <!-- ===================== Caster ===================== -->
+  <link name="caster_link">
+    <visual>
+      <origin xyz="${-caster_x} 0 ${-caster_radius}" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/caster_1.stl" scale="${mesh_scale}"/></geometry>
+      <material name="squarobot_caster"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="${caster_radius}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${caster_mass}"/>
+      <inertia ixx="${0.4 * caster_mass * caster_radius * caster_radius}" ixy="0" ixz="0"
+               iyy="${0.4 * caster_mass * caster_radius * caster_radius}" iyz="0"
+               izz="${0.4 * caster_mass * caster_radius * caster_radius}"/>
+    </inertial>
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <origin xyz="${caster_x + cad_to_base_x} 0 ${caster_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== LiDAR ===================== -->
+  <link name="laser_frame">
+    <visual>
+      <origin xyz="${-lidar_x} 0 ${-lidar_z}" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/lidar_1.stl" scale="${mesh_scale}"/></geometry>
+      <material name="squarobot_lidar"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.02" length="0.017"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${lidar_mass}"/>
+      <inertia ixx="2.1e-05" ixy="0" ixz="0" iyy="2.1e-05" iyz="0" izz="3.4e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_frame"/>
+    <origin xyz="${lidar_x + cad_to_base_x} 0 ${lidar_z}" rpy="0 0 0"/>
+  </joint>
+
+</robot>
