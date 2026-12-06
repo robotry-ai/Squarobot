@@ -22,6 +22,7 @@
   <a href="#2-simulation">Simulation</a> •
   <a href="#3-real-robot">Real robot</a> •
   <a href="#4-examples">Examples</a> •
+  <a href="#5-gesture-control">Gesture control</a> •
   <a href="#packages">Packages</a> •
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
@@ -32,9 +33,9 @@
 
 | Branch | ROS 2 | Ubuntu | Simulator | Notes |
 |---|---|---|---|---|
-| **`humble`** (this one) | Humble | 22.04 | Gazebo Classic 11 | Recommended for the robot |
+| `humble` | Humble | 22.04 | Gazebo Classic 11 | Recommended for the robot |
 | `jazzy` | Jazzy | 24.04 | Gazebo Harmonic | New Gazebo |
-| `gesture` | Humble | 22.04 | Gazebo Classic 11 | Adds hand-gesture control with a webcam |
+| **`gesture`** (this one) | Humble | 22.04 | Gazebo Classic 11 | Everything in `humble`, plus hand-gesture control with a webcam |
 
 Clone the branch that matches your ROS 2 version with `-b <branch>`.
 
@@ -61,7 +62,7 @@ sudo apt update
 sudo apt install -y python3-colcon-common-extensions python3-rosdep python3-vcstool git
 
 mkdir -p ~/squarobot_ws/src && cd ~/squarobot_ws/src
-git clone -b humble https://github.com/robotry-ai/Squarobot.git squarobot
+git clone -b gesture https://github.com/robotry-ai/Squarobot.git squarobot
 
 cd ~/squarobot_ws
 sudo rosdep init 2>/dev/null; rosdep update
@@ -199,6 +200,53 @@ ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
 
 ---
 
+## 5. Gesture control
+
+Drive Squarobot by showing your hand to a webcam. MediaPipe finds 21 points on your hand, the node counts raised fingers, and publishes `/cmd_vel`.
+
+Install MediaPipe once (on Ubuntu 22.04):
+
+```bash
+pip3 install --user -r ~/squarobot_ws/src/squarobot/squarobot_gesture/requirements.txt
+```
+
+Simulation and gesture control together:
+
+```bash
+ros2 launch squarobot_gesture gesture_sim.launch.py            # add slam:=true to map while you drive
+```
+
+Or on its own, for the real robot or a simulation that is already running:
+
+```bash
+ros2 run squarobot_gesture gesture_teleop
+```
+
+The first run downloads the hand model (about 8 MB) to `~/.cache/squarobot_gesture/`.
+
+| Hand | Robot |
+|---|---|
+| ☝️ Index finger up | Forward |
+| ✌️ Two fingers | Turn left |
+| 🤟 Three fingers (index, middle, ring) | Turn right |
+| 🖖 Four fingers, thumb folded | Backward |
+| ✋ Open hand, ✊ fist, or no hand | Stop |
+
+Safety built in: a gesture must be held for 3 frames before the robot reacts, stopping is immediate, speed ramps up smoothly, and the robot stops if your hand leaves the camera for more than half a second.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `camera` | `0` | Webcam index (`ls /dev/video*`) |
+| `max_linear` | `0.15` | Forward/backward speed, m/s |
+| `max_angular` | `0.8` | Turning speed, rad/s |
+| `confirm_frames` | `3` | Frames a gesture must be held |
+| `hand_timeout` | `0.5` | Seconds without a hand before stopping |
+| `show_window` | `true` | Show the camera window (press `q` to quit) |
+
+Example: `ros2 run squarobot_gesture gesture_teleop --ros-args -p camera:=1 -p max_linear:=0.1`
+
+---
+
 ## Packages
 
 | Package | Contents |
@@ -210,6 +258,7 @@ ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
 | `squarobot_slam` | SLAM Toolbox and Cartographer configs and launch |
 | `squarobot_navigation` | Nav2 parameters, maps, navigation launch |
 | `squarobot_examples` | Python examples |
+| `squarobot_gesture` | Webcam hand-gesture driving (MediaPipe + OpenCV) |
 
 ### Robot at a glance
 

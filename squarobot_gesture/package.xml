@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>squarobot_gesture</name>
+  <version>1.0.0</version>
+  <description>Drive Squarobot with hand gestures from a webcam (MediaPipe + OpenCV).</description>
+  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <license>Apache-2.0</license>
+  <url type="website">https://robotry.in</url>
+  <url type="repository">https://github.com/robotry-ai/Squarobot</url>
+
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <!-- mediapipe is installed with pip: see requirements.txt -->
+
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

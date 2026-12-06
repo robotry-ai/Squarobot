@@ -2,9 +2,9 @@ name: Build and test
 
 on:
   push:
-    branches: [humble]
+    branches: [gesture]
   pull_request:
-    branches: [humble]
+    branches: [gesture]
   workflow_dispatch:
 
 jobs:
