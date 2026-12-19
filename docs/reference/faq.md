@@ -7,7 +7,7 @@
     Humble on Ubuntu 22.04 and Jazzy on Ubuntu 24.04, each on its own branch.
 
 ??? question "Is Squarobot open source?"
-    The ROS 2 packages are open source under Apache-2.0. The ESP32 firmware and base driver ship pre-installed and aren't published, but their interface is fully documented in the [hardware interface](hardware-interface.md).
+    The ROS 2 packages are open source under Apache-2.0. The microcontroller firmware and base driver ship pre-installed and aren't published, but their interface is fully documented in the [hardware interface](hardware-interface.md).
 
 ??? question "Can I run SLAM and Nav2 on the robot itself?"
     Yes. They run on the Raspberry Pi 5 too. While learning, running them on your laptop makes it easier to watch and change things.

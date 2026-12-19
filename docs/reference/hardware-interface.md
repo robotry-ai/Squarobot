@@ -1,6 +1,6 @@
 # Hardware interface
 
-The ROS 2 packages are open source. The ESP32 firmware and base driver ship pre-installed on every Squarobot. This page is everything you need to program the robot.
+The ROS 2 packages are open source. The microcontroller firmware and base driver ship pre-installed on every Squarobot. This page is everything you need to program the robot.
 
 ## Topics
 

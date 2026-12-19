@@ -1,6 +1,6 @@
 # Features
 
-Squarobot is a differential-drive robot with a 360° LiDAR, a Raspberry Pi 5 running ROS 2, and an ESP32 that handles the motors in real time.
+Squarobot is a differential-drive robot with a 360° LiDAR, a Raspberry Pi 5 running ROS 2, and a microcontroller that handles the motors in real time.
 
 ## What you can do with it
 

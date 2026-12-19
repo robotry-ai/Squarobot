@@ -80,12 +80,12 @@ Then follow the README on that branch. It takes you from install to driving, map
 |---|---|
 | Drive | Differential, 2 wheels with encoders + front caster |
 | Size | 17 × 23 × 21 cm (L × W × H) |
-| LiDAR | YDLiDAR X2, 360°, 0.12 to 8 m |
+| LiDAR | 360° laser scanner, up to 8 m |
 | Speed | up to 0.18 m/s, 1.0 rad/s |
-| Computer | Raspberry Pi 5 + ESP32 motor controller |
+| Computer | Raspberry Pi 5 + motor microcontroller |
 | Software | ROS 2 Humble or Jazzy, SLAM Toolbox, Cartographer, Nav2 |
 
-The ESP32 firmware and motor driver come pre-installed on every Squarobot and aren't in this repository. Everything you need to program the robot is in the [hardware interface](https://github.com/robotry-ai/Squarobot/blob/humble/docs/hardware_interface.md).
+The microcontroller firmware and motor driver come pre-installed on every Squarobot and aren't in this repository. Everything you need to program the robot is in the [hardware interface](https://github.com/robotry-ai/Squarobot/blob/humble/docs/hardware_interface.md).
 
 ---
 
@@ -111,4 +111,4 @@ Found a step that didn't work, or want to add an example or a world? See [CONTRI
 
 ## License
 
-The ROS 2 packages are released under the [Apache License 2.0](LICENSE). The ESP32 firmware and the motor driver are not part of this repository.
+The ROS 2 packages are released under the [Apache License 2.0](LICENSE). The microcontroller firmware and the motor driver are not part of this repository.

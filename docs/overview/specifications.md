@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| LiDAR | YDLiDAR X2, 360° |
+| LiDAR | 360° laser scanner |
 | Range | 0.12 to 8 m |
 
 ## Compute
@@ -22,7 +22,7 @@
 | | |
 |---|---|
 | Main computer | Raspberry Pi 5 |
-| Motor controller | ESP32 |
+| Motor control | Onboard microcontroller |
 | Connectivity | Wi-Fi, SSH, ROS 2 over your network |
 
 ## Software
