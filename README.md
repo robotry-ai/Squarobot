@@ -6,7 +6,7 @@
 
 <p align="center">
   A small ROS 2 mobile robot for learning mapping, localization and autonomous navigation.<br/>
-  Made by <a href="https://robotry.in">Robotry</a>.
+  Made by <a href="https://robotry.in">robotry</a> · <a href="https://robotry.in/playground/mobile/">Drive it in your browser</a>
 </p>
 
 <p align="center">
@@ -50,9 +50,16 @@ Clone the branch that matches your ROS 2 version with `-b <branch>`.
 |---|---|---|
 | <img src="docs/images/sim_gazebo_rviz.jpg" width="260"/> | <img src="docs/images/slam_mapping.jpg" width="260"/> | <img src="docs/images/navigation.jpg" width="260"/> |
 
+<p align="center">
+  <img src="docs/images/nav2_demo.gif" width="480" alt="Squarobot driving itself to goals with Nav2"/><br/>
+  <sub>Nav2 sending Squarobot to goals in simulation (sped up 2×)</sub>
+</p>
+
 ---
 
 ## 1. Install
+
+> No ROS 2 machine yet? You can [drive Squarobot in your browser](https://robotry.in/playground/mobile/) first, with LiDAR mapping and autopilot. Nothing to install.
 
 You need Ubuntu 22.04 with [ROS 2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html) (Desktop).
 
@@ -129,7 +136,7 @@ In RViz2, click **Nav2 Goal** and pick a spot. Squarobot plans a path and drives
 
 ## 3. Real robot
 
-Squarobot has a Raspberry Pi onboard. Its motor and odometry driver comes pre-installed. The ROS 2 interface is described in [docs/hardware_interface.md](docs/hardware_interface.md).
+Squarobot has a Raspberry Pi 5 onboard. Its motor and odometry driver comes pre-installed. The ROS 2 interface is described in [docs/hardware_interface.md](docs/hardware_interface.md).
 
 ### 3.1 One-time setup on the robot
 
@@ -219,7 +226,7 @@ ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
 | Size | 17 × 23 × 21 cm (L × W × H, with wheels and LiDAR) |
 | LiDAR | YDLiDAR X2, 360°, 0.12 to 8 m |
 | Speed | up to 0.18 m/s, 1.0 rad/s |
-| Computer | Raspberry Pi + ESP32 motor controller |
+| Computer | Raspberry Pi 5 + ESP32 motor controller |
 
 ### Frames and topics
 
@@ -256,10 +263,20 @@ python3 squarobot_gazebo/scripts/generate_worlds.py --format classic
 
 ---
 
+## Contributing
+
+Found a step that didn't work, or want to add an example? See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome.
+
+---
+
 ## License
 
 The ROS 2 packages in this repository are released under the [Apache License 2.0](LICENSE). Parameter files adapted from [Nav2](https://github.com/ros-navigation/navigation2), [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) and [Cartographer](https://github.com/cartographer-project/cartographer_ros) keep their original credits.
 
 The Squarobot firmware and motor driver are not part of this repository; see [docs/hardware_interface.md](docs/hardware_interface.md).
 
-Questions, workshops or buying a Squarobot: [robotry.in](https://robotry.in) · team@robotry.in
+## Get a Squarobot
+
+Squarobot is built to order in India and shipped worldwide. Colleges also book it with a hands-on ROS 2 workshop.
+
+Orders, workshops and bulk pricing: [robotry.in](https://robotry.in) · team@robotry.in

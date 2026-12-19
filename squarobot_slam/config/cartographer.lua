@@ -1,5 +1,5 @@
 -- Copyright 2016 The Cartographer Authors
--- Modified 2026 by Robotry for Squarobot (YDLiDAR X2, wheel odometry).
+-- Modified 2026 by robotry for Squarobot (YDLiDAR X2, wheel odometry).
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.

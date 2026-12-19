@@ -1,7 +1,7 @@
 # Squarobot hardware interface
 
 The ROS 2 packages in this repository are open source. The ESP32 firmware and
-the motor/odometry driver (`squarobot_hardware`) are Robotry's own and ship
+the motor/odometry driver (`squarobot_hardware`) are robotry's own and ship
 pre-installed on every Squarobot. You do not need their source code to build on
 the robot: everything you need is the interface below.
 
@@ -57,5 +57,5 @@ Squarobot, on the real robot or in simulation, with no code changes. See
 
 ## Firmware updates
 
-Firmware updates are provided by Robotry. Email team@robotry.in with your
+Firmware updates are provided by robotry. Email team@robotry.in with your
 robot's serial number.

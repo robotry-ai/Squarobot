@@ -4,7 +4,7 @@
   <name>squarobot_description</name>
   <version>1.0.0</version>
   <description>Squarobot robot model: URDF/xacro, meshes and RViz2 view.</description>
-  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <maintainer email="team@robotry.in">robotry</maintainer>
   <license>Apache-2.0</license>
   <url type="website">https://robotry.in</url>
   <url type="repository">https://github.com/robotry-ai/Squarobot</url>

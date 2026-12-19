@@ -4,7 +4,7 @@
   <name>squarobot_slam</name>
   <version>1.0.0</version>
   <description>Mapping for Squarobot with SLAM Toolbox or Cartographer.</description>
-  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <maintainer email="team@robotry.in">robotry</maintainer>
   <license>Apache-2.0</license>
   <url type="website">https://robotry.in</url>
   <url type="repository">https://github.com/robotry-ai/Squarobot</url>
