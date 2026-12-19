@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/squarobot_real.jpg" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and YDLiDAR X2" width="320"/>
+  <img src="docs/images/squarobot_real.jpg" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and 360° LiDAR" width="320"/>
 </p>
 
 <h1 align="center">Squarobot</h1>
@@ -15,6 +15,9 @@
   <img src="https://img.shields.io/badge/Gazebo-Harmonic-orange" alt="Gazebo Harmonic"/>
   <img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="Apache 2.0"/>
 </p>
+
+> 📖 **Step-by-step manual** (setup, SLAM, navigation, simulation, FAQ): **[robotry-ai.github.io/Squarobot](https://robotry-ai.github.io/Squarobot/)**
+
 
 <p align="center">
   <a href="#branches">Branches</a> •
@@ -232,9 +235,9 @@ ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
 |---|---|
 | Drive | Differential, 2 wheels + front caster |
 | Size | 17 × 23 × 21 cm (L × W × H, with wheels and LiDAR) |
-| LiDAR | YDLiDAR X2, 360°, 0.12 to 8 m |
+| LiDAR | 360° laser scanner, up to 8 m |
 | Speed | up to 0.18 m/s, 1.0 rad/s |
-| Computer | Raspberry Pi 5 + ESP32 motor controller |
+| Computer | Raspberry Pi 5 + motor microcontroller |
 
 ### Frames and topics
 
@@ -268,7 +271,7 @@ python3 squarobot_gazebo/scripts/generate_worlds.py --format harmonic
 | Navigation does nothing | Set the start pose with **2D Pose Estimate**, or use `set_initial_pose:=true` in simulation. |
 | Laptop cannot see robot topics | Same Wi-Fi, same `ROS_DOMAIN_ID`, and check `ros2 topic list` on both. |
 | LiDAR not found | `ls /dev/ttyUSB*`, pass `lidar_port:=…`, and add your user to `dialout`. |
-| Scan is mirrored or rotated in RViz2 | Change `inverted` / `reversion` in `squarobot_bringup/config/ydlidar_x2.yaml`. |
+| Scan is mirrored or rotated in RViz2 | Change `inverted` / `reversion` in the LiDAR config file in `squarobot_bringup/config/`. |
 
 ---
 
