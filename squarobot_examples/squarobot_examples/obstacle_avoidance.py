@@ -1,4 +1,4 @@
-# Copyright 2026 Robotry
+# Copyright 2026 robotry
 # SPDX-License-Identifier: Apache-2.0
 """Wander around and steer away from obstacles using only the LiDAR.
 

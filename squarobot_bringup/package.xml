@@ -4,7 +4,7 @@
   <name>squarobot_bringup</name>
   <version>1.0.0</version>
   <description>Launch files to start the real Squarobot (URDF, LiDAR, base driver) and RViz2.</description>
-  <maintainer email="team@robotry.in">Robotry</maintainer>
+  <maintainer email="team@robotry.in">robotry</maintainer>
   <license>Apache-2.0</license>
   <url type="website">https://robotry.in</url>
   <url type="repository">https://github.com/robotry-ai/Squarobot</url>
@@ -20,7 +20,7 @@
   <!--
     Needed on the robot only, and not available from apt, so not listed as a dependency:
       * ydlidar_ros2_driver: build from source (squarobot.repos, needs YDLidar-SDK)
-      * squarobot_hardware:  motor/odometry driver, pre-installed by Robotry
+      * squarobot_hardware:  motor/odometry driver, pre-installed by robotry
     This keeps rosdep working on laptops that only run simulation.
   -->
 

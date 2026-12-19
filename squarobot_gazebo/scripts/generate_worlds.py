@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2026 Robotry
+# Copyright 2026 robotry
 # SPDX-License-Identifier: Apache-2.0
 """Generate Squarobot simulation worlds and their matching Nav2 maps.
 

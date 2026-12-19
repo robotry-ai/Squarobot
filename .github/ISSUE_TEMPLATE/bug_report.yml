@@ -1,0 +1,36 @@
+name: Something isn't working
+description: A step failed, a launch file crashed, or the robot did something unexpected
+labels: [bug]
+body:
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Branch
+      options: [humble, jazzy, gesture]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Simulation, Real Squarobot, Both]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Terminal output
+      description: Paste the error. It'll be formatted as code automatically.
+      render: shell
+  - type: input
+    id: os
+    attributes:
+      label: Ubuntu version and machine
+      placeholder: "Ubuntu 22.04, laptop / Raspberry Pi 5 / VM"

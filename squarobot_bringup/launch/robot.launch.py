@@ -1,4 +1,4 @@
-# Copyright 2026 Robotry
+# Copyright 2026 robotry
 # SPDX-License-Identifier: Apache-2.0
 """Bring up the real Squarobot. Run this on the robot's onboard computer.
 
@@ -6,7 +6,7 @@ Starts:
   * robot_state_publisher with the Squarobot URDF
   * joint_state_publisher (wheel joints)
   * the YDLiDAR X2 driver  -> /scan
-  * the Squarobot base driver (pre-installed by Robotry) -> /odom, odom->base_link TF,
+  * the Squarobot base driver (pre-installed by robotry) -> /odom, odom->base_link TF,
     listens on /cmd_vel. See docs/hardware_interface.md.
 
     ros2 launch squarobot_bringup robot.launch.py
