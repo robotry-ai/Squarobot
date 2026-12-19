@@ -1,0 +1,96 @@
+site_name: Squarobot Manual
+site_description: Setup, SLAM, navigation and simulation guide for Squarobot, the ROS 2 mobile robot by robotry.
+site_url: https://robotry-ai.github.io/Squarobot/
+site_author: robotry
+repo_url: https://github.com/robotry-ai/Squarobot
+repo_name: robotry-ai/Squarobot
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; robotry · <a href="https://robotry.in">robotry.in</a>
+
+theme:
+  name: material
+  logo: images/logo.svg
+  favicon: images/logo.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://robotry.in/squarobot/
+    - icon: fontawesome/brands/github
+      link: https://github.com/robotry-ai/Squarobot
+    - icon: fontawesome/brands/youtube
+      link: https://youtube.com/@aryanjagushte
+
+nav:
+  - Home: index.md
+  - Overview:
+      - Features: overview/features.md
+      - Specifications: overview/specifications.md
+      - System architecture: overview/system.md
+  - Quick Start:
+      - quick-start/index.md
+      - 1. PC setup: quick-start/pc-setup.md
+      - 2. Robot setup: quick-start/robot-setup.md
+      - 3. First drive: quick-start/first-drive.md
+  - SLAM: slam.md
+  - Navigation: navigation.md
+  - Simulation: simulation.md
+  - Examples:
+      - Python examples: examples.md
+      - Gesture control: gesture.md
+  - Reference:
+      - Hardware interface: reference/hardware-interface.md
+      - Packages: reference/packages.md
+      - Troubleshooting: reference/troubleshooting.md
+      - FAQ: reference/faq.md
+  - Learn: learn.md

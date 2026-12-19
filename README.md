@@ -18,6 +18,14 @@
 
 ---
 
+## 📖 Manual
+
+Step-by-step guide with commands for setup, SLAM, navigation, simulation and examples: **[robotry-ai.github.io/Squarobot](https://robotry-ai.github.io/Squarobot/)**
+
+Its source lives in [`docs/`](docs/) on this branch. Fixes are welcome as pull requests.
+
+---
+
 ## Pick your branch
 
 The code lives in one branch per ROS 2 version. This `main` branch is only the front page.
