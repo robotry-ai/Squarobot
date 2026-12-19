@@ -12,7 +12,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Robotry',
+    maintainer='robotry',
     maintainer_email='team@robotry.in',
     description='Beginner-friendly Python examples for Squarobot.',
     license='Apache-2.0',

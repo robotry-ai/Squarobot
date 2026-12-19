@@ -1,4 +1,4 @@
-# Copyright 2026 Robotry
+# Copyright 2026 robotry
 # SPDX-License-Identifier: Apache-2.0
 from ament_flake8.main import main_with_errors
 import pytest

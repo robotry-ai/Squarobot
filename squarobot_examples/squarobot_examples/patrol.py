@@ -1,4 +1,4 @@
-# Copyright 2026 Robotry
+# Copyright 2026 robotry
 # SPDX-License-Identifier: Apache-2.0
 """Patrol a list of waypoints with Nav2, forever or for a set number of loops.
 

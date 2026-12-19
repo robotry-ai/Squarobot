@@ -15,7 +15,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Robotry',
+    maintainer='robotry',
     maintainer_email='team@robotry.in',
     description='Drive Squarobot with hand gestures from a webcam.',
     license='Apache-2.0',

@@ -1,0 +1,11 @@
+name: Idea or request
+description: A new example, world, feature or doc you'd like to see
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: And what would you use it for (a class, a project, research)?
+    validations:
+      required: true
