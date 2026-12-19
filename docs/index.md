@@ -19,10 +19,10 @@ This manual takes you from unboxing to autonomous navigation, on the real robot 
 <img src="images/squarobot_real.jpg" alt="Squarobot ROS 2 mobile robot with 360-degree LiDAR">
 </div>
 
-## Squarobot in a college lab
+## Squarobot at an FDP session
 
-<video autoplay muted loop playsinline preload="metadata" poster="media/squarobot_lab_poster.jpg">
-  <source src="media/squarobot_lab.mp4" type="video/mp4">
+<video autoplay muted loop playsinline preload="metadata" poster="media/squarobot_fdp_poster.jpg">
+  <source src="media/squarobot_fdp.mp4" type="video/mp4">
 </video>
 
 ## Where to go
