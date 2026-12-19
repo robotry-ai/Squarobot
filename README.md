@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/squarobot_real.gif" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and YDLiDAR X2" width="320"/>
+  <img src="docs/images/squarobot_real.jpg" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and YDLiDAR X2" width="320"/>
 </p>
 
 <h1 align="center">Squarobot</h1>
