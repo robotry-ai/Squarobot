@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/squarobot_real.jpg" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and YDLiDAR X2" width="320"/>
+  <img src="docs/images/squarobot_real.gif" alt="Squarobot, the real robot: two drive wheels, ball caster, Raspberry Pi and YDLiDAR X2" width="320"/>
 </p>
 
 <h1 align="center">Squarobot</h1>
@@ -55,6 +55,14 @@ Clone the branch that matches your ROS 2 version with `-b <branch>`.
   <img src="docs/images/nav2_demo.gif" width="480" alt="Squarobot driving itself to goals with Nav2"/><br/>
   <sub>Nav2 sending Squarobot to goals in simulation (sped up 2×)</sub>
 </p>
+
+### On the real robot
+
+| Mapping a room with SLAM Toolbox | Driving itself to a goal with Nav2 |
+|---|---|
+| <img src="docs/images/real_slam.gif" width="400" alt="Real Squarobot mapping a room"/> | <img src="docs/images/real_nav.gif" width="400" alt="Real Squarobot navigating to a goal"/> |
+
+<sub>Recorded on a real Squarobot, with RViz2 running on its Raspberry Pi 5. Mapping sped up 6×, navigation 3×.</sub>
 
 ---
 
@@ -326,6 +334,4 @@ The Squarobot firmware and motor driver are not part of this repository; see [do
 
 ## Get a Squarobot
 
-Squarobot is built to order in India and shipped worldwide. Colleges also book it with a hands-on ROS 2 workshop.
-
-Orders, workshops and bulk pricing: [robotry.in](https://robotry.in) · team@robotry.in
+Squarobot is built to order in India and shipped worldwide. Colleges and students can order a single robot on [robotry.in](https://robotry.in). For bulk orders for a lab, or a ROS 2 workshop with Squarobot at your college, email team@robotry.in.
