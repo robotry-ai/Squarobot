@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/squarobot_real.jpg" alt="Squarobot: two drive wheels, ball caster, Raspberry Pi 5 and a 360° LiDAR" width="320"/>
+  <img src="docs/images/squarobot_real.gif" alt="Squarobot: two drive wheels, ball caster, Raspberry Pi 5 and a 360° LiDAR" width="320"/>
 </p>
 
 <h1 align="center">Squarobot</h1>
@@ -51,6 +51,14 @@ Then follow the README on that branch. It takes you from install to driving, map
   <sub>Nav2 sending Squarobot to goals in simulation (sped up 2×)</sub>
 </p>
 
+### On the real robot
+
+| Mapping a room with SLAM Toolbox | Driving itself to a goal with Nav2 |
+|---|---|
+| <img src="docs/images/real_slam.gif" width="400" alt="Real Squarobot mapping a room"/> | <img src="docs/images/real_nav.gif" width="400" alt="Real Squarobot navigating to a goal"/> |
+
+<sub>Recorded on a real Squarobot, with RViz2 running on its Raspberry Pi 5. Mapping sped up 6×, navigation 3×.</sub>
+
 - **Same commands everywhere.** `/cmd_vel` in, `/odom` and `/scan` out, on the simulator and the real robot.
 - **Beginner examples.** Three short Python programs: drive a square, avoid obstacles, patrol waypoints.
 - **Gesture control.** Show your hand to a webcam and the robot follows (`gesture` branch).
@@ -75,15 +83,17 @@ The ESP32 firmware and motor driver come pre-installed on every Squarobot and ar
 
 ## Who it's for
 
+- **Colleges and labs** that want a real ROS 2 robot for teaching, a class set or a workshop
 - **Students** learning ROS 2, SLAM and Nav2 who want a real robot, not just a simulation
-- **Colleges and labs** that need a set of identical robots for a class or a workshop
-- **MSc and final-year projects** that need a reliable mobile base to build on
+- **Final-year and MSc projects** that need a reliable mobile base to build on
 
 ## Get a Squarobot
 
-Squarobot is built to order in India and shipped worldwide. Colleges can also book it with a hands-on ROS 2 workshop.
+Squarobot is built to order in India and shipped worldwide. You can order a single robot, whether you're a college or a student.
 
-Orders, workshops and bulk pricing: **[robotry.in](https://robotry.in)** · team@robotry.in
+- **Single robot:** order on [robotry.in](https://robotry.in)
+- **Bulk orders for a lab:** email team@robotry.in for a quote
+- **ROS 2 workshop with Squarobot** for your college: team@robotry.in
 
 ---
 
