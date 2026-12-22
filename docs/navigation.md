@@ -39,4 +39,10 @@ Click **Nav2 Goal** and pick a spot on the map. Squarobot plans a path and drive
 
 ## Send goals from Python
 
-The `patrol` example visits a list of waypoints using the Nav2 Python API. See [Examples](examples.md).
+Drive to one place on the map, with x and y in metres:
+
+```bash
+ros2 run squarobot_examples go_to_goal --ros-args -p x:=1.0 -p y:=0.0
+```
+
+The `patrol` example visits a list of places instead. Both use the Nav2 Python API. See [Examples](examples.md).

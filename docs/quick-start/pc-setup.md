@@ -24,9 +24,6 @@ Your laptop runs RViz2 and, while you're learning, SLAM and Nav2.
 
 === "Jazzy"
 
-    !!! note "Jazzy"
-        The Jazzy packages are being updated. The commands are the same, but small details may still change.
-
     You need **Ubuntu 24.04** with [ROS 2 Jazzy Desktop](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
 
     ```bash
@@ -51,7 +48,9 @@ Your laptop runs RViz2 and, while you're learning, SLAM and Nav2.
 ros2 launch squarobot_description display.launch.py
 ```
 
-RViz2 should open with the robot model.
+RViz2 should open with the robot model. Move the sliders in the small window to turn the wheels.
+
+![Squarobot model and its frames in RViz2](../images/robot_model.jpg){ width="480" }
 
 ## Set the ROS domain
 

@@ -29,6 +29,8 @@ odom ─► base_link ─┬─► left_wheel_link
 |---|---|
 | Max linear speed | 0.18 m/s |
 | Max angular speed | 1.0 rad/s |
+| Wheel radius | 0.035 m |
+| Wheel separation (centre to centre) | 0.2086 m |
 
 Publish commands continuously (10 Hz or faster), as teleop and Nav2 already do, and send a zero `Twist` to stop.
 

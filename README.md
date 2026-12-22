@@ -51,7 +51,7 @@ Then follow the README on that branch. It takes you from install to driving, map
 
 | Simulate | Map | Navigate |
 |---|---|---|
-| <img src="docs/images/sim_gazebo_rviz.jpg" width="260"/> | <img src="docs/images/slam_mapping.jpg" width="260"/> | <img src="docs/images/navigation.jpg" width="260"/> |
+| <img src="docs/images/sim_gazebo.jpg" width="260"/> | <img src="docs/images/slam_mapping.jpg" width="260"/> | <img src="docs/images/navigation.jpg" width="260"/> |
 | Gazebo world, ready-made arena and map | SLAM Toolbox or Cartographer | Nav2: click a goal or send waypoints from Python |
 
 <p align="center">
@@ -68,7 +68,7 @@ Then follow the README on that branch. It takes you from install to driving, map
 <sub>Recorded on a real Squarobot, with RViz2 running on its Raspberry Pi 5. Mapping sped up 6×, navigation 3×.</sub>
 
 - **Same commands everywhere.** `/cmd_vel` in, `/odom` and `/scan` out, on the simulator and the real robot.
-- **Beginner examples.** Three short Python programs: drive a square, avoid obstacles, patrol waypoints.
+- **Beginner examples.** Four short Python programs: drive a square, avoid obstacles, go to a goal, patrol waypoints.
 - **Gesture control.** Show your hand to a webcam and the robot follows (`gesture` branch).
 - **Open packages.** URDF, Gazebo worlds, SLAM and Nav2 configs, launch files and examples, all Apache 2.0.
 

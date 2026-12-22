@@ -40,8 +40,10 @@ Drive slowly and cover the whole room. Slow turns give the cleanest maps.
 
 ```bash
 mkdir -p ~/maps
-ros2 run nav2_map_server map_saver_cli -f ~/maps/my_room
+ros2 run nav2_map_server map_saver_cli -f ~/maps/my_room --ros-args -p save_map_timeout:=10.0
 ```
+
+You should see `Map saved successfully`. The longer timeout matters: with the default of 2 seconds, saving can fail on a busy laptop.
 
 This saves `my_room.yaml` and `my_room.pgm`. You'll use them for [navigation](navigation.md).
 
