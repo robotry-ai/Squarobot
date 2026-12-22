@@ -43,7 +43,7 @@ the odometry and Nav2 all agree.
 | Max linear speed | 0.18 m/s |
 | Max angular speed | 1.0 rad/s |
 | Wheel radius | 0.035 m |
-| Wheel separation (centre to centre) | 0.1838 m |
+| Wheel separation (centre to centre) | 0.2086 m |
 
 These are the values used by the simulation and the Nav2 configuration.
 Publish commands continuously (10 Hz or faster), as teleop and Nav2 already
@@ -53,7 +53,7 @@ do, and send a zero `Twist` when you want the robot to stop.
 
 Anything that publishes `geometry_msgs/msg/Twist` on `/cmd_vel` can drive
 Squarobot, on the real robot or in simulation, with no code changes. See
-`squarobot_examples` for three small examples.
+`squarobot_examples` for four small examples.
 
 ## Firmware updates
 

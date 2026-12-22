@@ -44,7 +44,9 @@ def main(args=None):
         return
     points = list(zip(flat[0::2], flat[1::2]))
 
-    nav.waitUntilNav2Active()
+    # By default this call also tells AMCL that the robot is at (0, 0), which is wrong
+    # once it has moved. Naming another localizer skips that, and works with SLAM too.
+    nav.waitUntilNav2Active(localizer='robot_localization')
 
     done = 0
     try:

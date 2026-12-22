@@ -8,7 +8,8 @@
     ros2 launch squarobot_slam slam.launch.py
 
 Drive around with teleop, then save the map:
-    ros2 run nav2_map_server map_saver_cli -f ~/maps/my_room
+    ros2 run nav2_map_server map_saver_cli -f ~/maps/my_room \
+        --ros-args -p save_map_timeout:=10.0
 """
 
 from launch import LaunchDescription
