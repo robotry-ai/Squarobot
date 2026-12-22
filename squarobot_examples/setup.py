@@ -20,6 +20,7 @@ setup(
         'console_scripts': [
             'drive_square = squarobot_examples.drive_square:main',
             'obstacle_avoidance = squarobot_examples.obstacle_avoidance:main',
+            'go_to_goal = squarobot_examples.go_to_goal:main',
             'patrol = squarobot_examples.patrol:main',
         ],
     },
