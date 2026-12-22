@@ -46,7 +46,7 @@ Clone the branch that matches your ROS 2 version with `-b <branch>`.
 - **Simulate** Squarobot in Gazebo with a ready-made arena and map
 - **Map** a room with SLAM Toolbox or Cartographer
 - **Navigate** autonomously with Nav2: click a goal, or send waypoints from Python
-- **Program** your own behaviours: three short examples to start from
+- **Program** your own behaviours: four short examples to start from
 - Run the **same commands** on the simulator and on the real robot
 
 | Simulation | Mapping | Navigation |
@@ -124,8 +124,10 @@ Drive slowly around the whole room, then save the map:
 
 ```bash
 mkdir -p ~/maps
-ros2 run nav2_map_server map_saver_cli -f ~/maps/my_arena
+ros2 run nav2_map_server map_saver_cli -f ~/maps/my_arena --ros-args -p save_map_timeout:=10.0
 ```
+
+You should see `Map saved successfully`. The longer timeout matters: with the default of 2 seconds, saving can fail on a busy laptop.
 
 Prefer Cartographer? `ros2 launch squarobot_slam cartographer.launch.py use_sim_time:=true`
 
@@ -138,6 +140,12 @@ ros2 launch squarobot_navigation navigation.launch.py use_sim_time:=true set_ini
 ```
 
 In RViz2, click **Nav2 Goal** and pick a spot. Squarobot plans a path and drives there.
+
+Prefer the terminal? This drives to the room on the left:
+
+```bash
+ros2 run squarobot_examples go_to_goal --ros-args -p x:=-1.6 -p y:=-0.3
+```
 
 - Use your own map: add `map:=$HOME/maps/my_arena.yaml`
 - Map and navigate at the same time: add `slam:=True` (no map needed)
@@ -207,12 +215,14 @@ Small Python programs in `squarobot_examples`, each under 100 lines. They work i
 |---|---|---|
 | `ros2 run squarobot_examples drive_square` | Drives a square using odometry | Feedback control, `/odom`, quaternions |
 | `ros2 run squarobot_examples obstacle_avoidance` | Wanders and steers away from walls | Reading `/scan`, reactive control |
+| `ros2 run squarobot_examples go_to_goal` | Drives to one place on the map (start navigation first) | Sending a Nav2 goal, feedback and result |
 | `ros2 run squarobot_examples patrol` | Visits waypoints in a loop (start navigation first) | The Nav2 Python API |
 
 Change their behaviour with parameters, for example:
 
 ```bash
 ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
+ros2 run squarobot_examples patrol --ros-args -p loops:=2
 ```
 
 ---
@@ -236,6 +246,7 @@ ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
 | Drive | Differential, 2 wheels + front caster |
 | Size | 17 × 23 × 21 cm (L × W × H, with wheels and LiDAR) |
 | LiDAR | 360° laser scanner, up to 8 m |
+| Wheels | 70 mm diameter, 208.6 mm apart (centre to centre) |
 | Speed | up to 0.18 m/s, 1.0 rad/s |
 | Computer | Raspberry Pi 5 + motor microcontroller |
 
@@ -267,6 +278,7 @@ python3 squarobot_gazebo/scripts/generate_worlds.py --format classic
 | Gazebo hangs on first start | It is downloading models. Wait, or check your internet connection. |
 | `Address already in use` from Gazebo | An old Gazebo is still running: `pkill -9 gzserver; pkill -9 gzclient` |
 | Robot not shown in RViz2 | Set Fixed Frame to `map` (navigation) or `odom` (teleop). |
+| `Failed to spin map subscription` when saving a map | SLAM must still be running. Add `--ros-args -p save_map_timeout:=10.0` to the command. |
 | Navigation does nothing | Set the start pose with **2D Pose Estimate**, or use `set_initial_pose:=true` in simulation. |
 | Laptop cannot see robot topics | Same Wi-Fi, same `ROS_DOMAIN_ID`, and check `ros2 topic list` on both. |
 | LiDAR not found | `ls /dev/ttyUSB*`, pass `lidar_port:=…`, and add your user to `dialout`. |
