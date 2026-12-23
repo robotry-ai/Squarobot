@@ -52,7 +52,7 @@ Clone the branch that matches your ROS 2 version with `-b <branch>`.
 
 | Simulation | Mapping | Navigation |
 |---|---|---|
-| <img src="docs/images/sim_gazebo_rviz.jpg" width="260"/> | <img src="docs/images/slam_mapping.jpg" width="260"/> | <img src="docs/images/navigation.jpg" width="260"/> |
+| <img src="docs/images/sim_gazebo.jpg" width="260"/> | <img src="docs/images/slam_mapping.jpg" width="260"/> | <img src="docs/images/navigation.jpg" width="260"/> |
 
 <p align="center">
   <img src="docs/images/nav2_demo.gif" width="480" alt="Squarobot driving itself to goals with Nav2"/><br/>
@@ -93,11 +93,17 @@ source ~/.bashrc
 
 Check it worked: `ros2 launch squarobot_description display.launch.py` should open RViz2 with the robot.
 
+<p align="center"><img src="docs/images/robot_model.jpg" width="560" alt="Squarobot model and its frames in RViz2"/></p>
+
+Move the sliders in the small window to turn the wheels. Close it with `Ctrl+C` before you go on.
+
 ---
 
 ## 2. Simulation
 
 Every step below uses its own terminal. Simulation commands use `use_sim_time:=true`.
+
+> The simulation pictures were taken on the `jazzy` branch. The arena, map and commands are the same here, but Gazebo Classic and RViz2 on Humble look a little different.
 
 ### 2.1 Start Gazebo
 
@@ -105,7 +111,23 @@ Every step below uses its own terminal. Simulation commands use `use_sim_time:=t
 ros2 launch squarobot_gazebo simulation.launch.py
 ```
 
-Options: `world:=large_room` (a bigger room), `gui:=false` (no window), `x:=… y:=… yaw:=…` (start pose).
+<p align="center"><img src="docs/images/sim_gazebo.jpg" width="640" alt="Squarobot in the arena in Gazebo"/></p>
+
+| Option | What it does |
+|---|---|
+| `world:=large_room` | A bigger room |
+| `gui:=false` | No Gazebo window. Use this on a slow laptop, and watch in RViz2 |
+| `x:=1.5 y:=-0.8 yaw:=1.57` | Start somewhere else (metres, radians) |
+
+Check that the robot is alive, in another terminal:
+
+```bash
+ros2 topic list                # you should see /cmd_vel, /odom, /scan and /tf
+ros2 topic hz /scan            # how many laser scans arrive per second
+ros2 topic echo /odom --once   # where the robot thinks it is
+```
+
+<p align="center"><img src="docs/images/robot_in_gazebo.jpg" width="440" alt="Close-up of Squarobot in Gazebo"/></p>
 
 ### 2.2 Drive with the keyboard
 
@@ -115,20 +137,29 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 Keep this terminal focused. `i` forward, `j`/`l` turn, `,` back, `k` stop. Squarobot's top speed is 0.18 m/s, so press `z` a few times to slow down.
 
+Or send one speed without the keyboard. The robot keeps this speed until you send zero:
+
+```bash
+ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}, angular: {z: 0.3}}"
+ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{}"
+```
+
 ### 2.3 Make a map
 
 ```bash
 ros2 launch squarobot_slam slam.launch.py use_sim_time:=true
 ```
 
-Drive slowly around the whole room, then save the map:
+<p align="center"><img src="docs/images/slam_mapping.jpg" width="640" alt="Finished SLAM Toolbox map of the arena in RViz2"/></p>
+
+White is free floor, black is a wall, and grey has not been seen yet. Drive slowly around the whole room until no big grey areas are left, then save the map:
 
 ```bash
 mkdir -p ~/maps
 ros2 run nav2_map_server map_saver_cli -f ~/maps/my_arena --ros-args -p save_map_timeout:=10.0
 ```
 
-You should see `Map saved successfully`. The longer timeout matters: with the default of 2 seconds, saving can fail on a busy laptop.
+You should see `Map saved successfully`, and two new files: `my_arena.pgm` (the picture) and `my_arena.yaml` (its size and position). The longer timeout matters: with the default of 2 seconds, saving can fail on a busy laptop.
 
 Prefer Cartographer? `ros2 launch squarobot_slam cartographer.launch.py use_sim_time:=true`
 
@@ -140,7 +171,11 @@ Stop SLAM (Ctrl+C) first. A map of the arena is already included, so this works 
 ros2 launch squarobot_navigation navigation.launch.py use_sim_time:=true set_initial_pose:=true
 ```
 
-In RViz2, click **Nav2 Goal** and pick a spot. Squarobot plans a path and drives there.
+Wait until **Navigation** and **Localization** both say `active` in RViz2. Then click **Nav2 Goal**, click a free spot, and drag in the direction the robot should face.
+
+<p align="center"><img src="docs/images/navigation.jpg" width="640" alt="Squarobot following a Nav2 path around a wall in RViz2"/></p>
+
+The line is the planned path, the red dots are the laser, and the coloured areas are where Nav2 keeps its distance from walls.
 
 Prefer the terminal? This drives to the room on the left:
 
@@ -223,8 +258,12 @@ Change their behaviour with parameters, for example:
 
 ```bash
 ros2 run squarobot_examples drive_square --ros-args -p side:=1.0 -p laps:=2
+ros2 run squarobot_examples obstacle_avoidance --ros-args -p stop_distance:=0.5
+ros2 run squarobot_examples go_to_goal --ros-args -p x:=0.0 -p y:=0.0 -p yaw:=1.57
 ros2 run squarobot_examples patrol --ros-args -p loops:=2
 ```
+
+`obstacle_avoidance`, and `patrol` without `loops`, run until you press `Ctrl+C`.
 
 ---
 
@@ -328,6 +367,7 @@ python3 squarobot_gazebo/scripts/generate_worlds.py --format classic
 | `Address already in use` from Gazebo | An old Gazebo is still running: `pkill -9 gzserver; pkill -9 gzclient` |
 | Robot not shown in RViz2 | Set Fixed Frame to `map` (navigation) or `odom` (teleop). |
 | `Failed to spin map subscription` when saving a map | SLAM must still be running. Add `--ros-args -p save_map_timeout:=10.0` to the command. |
+| Robot jumps around, or `Detected jump back in time` | Two simulations are running. Stop everything, then start one again. |
 | Navigation does nothing | Set the start pose with **2D Pose Estimate**, or use `set_initial_pose:=true` in simulation. |
 | Laptop cannot see robot topics | Same Wi-Fi, same `ROS_DOMAIN_ID`, and check `ros2 topic list` on both. |
 | LiDAR not found | `ls /dev/ttyUSB*`, pass `lidar_port:=…`, and add your user to `dialout`. |
