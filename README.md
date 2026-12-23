@@ -387,6 +387,10 @@ The ROS 2 packages in this repository are released under the [Apache License 2.0
 
 The Squarobot firmware and motor driver are not part of this repository; see [docs/hardware_interface.md](docs/hardware_interface.md).
 
+## Credits
+
+Gesture control started in [Squarobot_GestureControl](https://github.com/robotry-ai/Squarobot_GestureControl), by [Sukshit Naik](https://github.com/SukshitNaik) and [Swarup Jadhav](https://github.com/swarup624).
+
 ## Get a Squarobot
 
 Squarobot is built to order in India and shipped worldwide. Colleges and students can order a single robot on [robotry.in](https://robotry.in). For bulk orders for a lab, or a ROS 2 workshop with Squarobot at your college, email team@robotry.in.
