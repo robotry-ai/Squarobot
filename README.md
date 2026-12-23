@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **This is the old version of Squarobot, kept for reference.** Please use the new branches, with updated code, pictures and step-by-step commands:
+> [`humble`](https://github.com/robotry-ai/Squarobot/tree/humble) (ROS 2 Humble, Ubuntu 22.04) · [`jazzy`](https://github.com/robotry-ai/Squarobot/tree/jazzy) (ROS 2 Jazzy, Ubuntu 24.04) · [Manual](https://robotry-ai.github.io/Squarobot/)
+
 <p align="center">
   <img src="WhatsApp Image 2026-04-27 at 5.55.15 PM.jpeg" width="100%">
 </p>
